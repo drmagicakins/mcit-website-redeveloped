@@ -1,0 +1,9 @@
+{
+    "name": "martcode/mcit-website",
+    "description": "Mart Code I.T Limited corporate website",
+    "type": "project",
+    "require": {
+        "php": ">=8.0",
+        "phpmailer/phpmailer": "^6.9"
+    }
+}

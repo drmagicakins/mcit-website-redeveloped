@@ -1,0 +1,29 @@
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.15;
+  margin: 0 0 0.6em;
+  letter-spacing: -0.01em;
+  max-width: 22ch;
+}
+
+h1 { font-size: var(--step-5); font-weight: 700; max-width: 18ch; }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+h4 { font-size: var(--step-1); }
+
+p { margin: 0 0 1.1em; max-width: 62ch; }
+p.lede { font-size: var(--step-1); color: var(--paper-ink-muted); max-width: 55ch; }
+
+.section--dark p { color: var(--dark-ink-muted); }
+.section--dark h1, .section--dark h2, .section--dark h3, .section--dark h4 {
+  color: var(--dark-ink);
+}
+
+.section-head {
+  max-width: 640px;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+.section-head p { margin-bottom: 0; }
+
+strong { font-weight: 600; }

@@ -1,0 +1,144 @@
+/* ---- Breadcrumbs ---- */
+.breadcrumbs {
+  padding-block: 1.1rem;
+  font-size: var(--step--1);
+  color: var(--dark-ink-muted);
+  background: var(--ink-900);
+  border-bottom: 1px solid var(--ink-700);
+}
+.breadcrumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; }
+.breadcrumbs a { color: var(--dark-ink-muted); }
+.breadcrumbs a:hover { color: var(--cyan); }
+.breadcrumbs li:not(:last-child)::after {
+  content: "/";
+  margin-left: 0.4rem;
+  color: var(--ink-700);
+}
+.breadcrumbs li[aria-current="page"] { color: var(--dark-ink); }
+
+/* ---- Service hero (smaller than homepage hero) ---- */
+.service-hero {
+  position: relative;
+  background: var(--ink-900);
+  color: var(--dark-ink);
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+.service-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(45% 70% at 90% 0%, rgba(47, 209, 217, 0.18), transparent 60%),
+    radial-gradient(30% 50% at 4% 100%, rgba(201, 162, 75, 0.10), transparent 60%);
+}
+.service-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 90% at 70% 0%, black, transparent 75%);
+}
+.service-hero h1 { color: var(--dark-ink); max-width: 20ch; }
+.service-hero p.lede { color: var(--dark-ink-muted); }
+.service-hero__actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.5rem; }
+
+/* ---- Feature / benefit checklist ---- */
+.feature-list { display: grid; gap: 1rem; }
+.feature-list li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid rgba(15,21,34,0.07);
+}
+.feature-list li:last-child { border-bottom: none; }
+.feature-list li svg { color: var(--cyan-deep); flex-shrink: 0; margin-top: 3px; }
+.feature-list strong { display: block; font-family: var(--font-display); font-size: var(--step-0); }
+.feature-list span { color: var(--paper-ink-muted); font-size: var(--step--1); }
+
+.section--dark .feature-list li { border-bottom-color: rgba(255,255,255,0.08); }
+.section--dark .feature-list span { color: var(--dark-ink-muted); }
+.section--dark .feature-list svg { color: var(--cyan); }
+
+/* ---- Technology chips ---- */
+.tech-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.tech-chips span {
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--ink-700);
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--dark-ink);
+}
+
+/* ---- FAQ accordion ---- */
+.faq-list { display: grid; gap: 0.75rem; max-width: 780px; }
+.faq-item {
+  border: 1px solid rgba(15,21,34,0.1);
+  border-radius: var(--radius-sm);
+  background: var(--paper-raised);
+  overflow: hidden;
+}
+.faq-item__question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.35rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-0);
+  color: var(--paper-ink);
+}
+.faq-item__question svg {
+  flex-shrink: 0;
+  transition: transform var(--dur-base) var(--ease);
+  color: var(--cyan-deep);
+}
+.faq-item.is-open .faq-item__question svg { transform: rotate(180deg); }
+.faq-item__answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height var(--dur-base) var(--ease);
+}
+.faq-item.is-open .faq-item__answer { max-height: 400px; }
+.faq-item__answer p {
+  padding: 0 1.35rem 1.25rem;
+  color: var(--paper-ink-muted);
+  font-size: var(--step--1);
+  margin: 0;
+}
+
+/* ---- Related services strip ---- */
+.related-services {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.related-services a {
+  display: block;
+  padding: 1.1rem 1.3rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(15,21,34,0.1);
+  background: var(--paper-raised);
+  font-weight: 600;
+  font-family: var(--font-display);
+  font-size: var(--step--1);
+  transition: border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+.related-services a:hover {
+  border-color: var(--cyan-deep);
+  transform: translateY(-2px);
+}

@@ -1,0 +1,231 @@
+.hero {
+  position: relative;
+  background: var(--ink-900);
+  color: var(--dark-ink);
+  padding-block: clamp(3.5rem, 9vw, 7rem);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Mesh-gradient + grid backdrop — the one bold visual moment */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(38% 55% at 88% 8%, rgba(47, 209, 217, 0.22), transparent 60%),
+    radial-gradient(30% 40% at 8% 92%, rgba(201, 162, 75, 0.14), transparent 60%),
+    radial-gradient(60% 60% at 50% -10%, rgba(47, 209, 217, 0.08), transparent 70%);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(70% 70% at 60% 20%, black, transparent 80%);
+}
+
+.hero__grid {
+  display: grid;
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem 0.4rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(47, 209, 217, 0.08);
+  border: 1px solid rgba(47, 209, 217, 0.25);
+  color: var(--dark-ink);
+  font-size: var(--step--1);
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+.hero__badge span.dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 0 4px rgba(47, 209, 217, 0.18);
+  flex-shrink: 0;
+}
+
+.hero h1 {
+  color: var(--dark-ink);
+  max-width: 15ch;
+}
+.hero h1 .grad {
+  background: linear-gradient(100deg, var(--cyan) 10%, var(--gold) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero__lede {
+  color: var(--dark-ink-muted);
+  font-size: var(--step-1);
+  max-width: 46ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.85rem;
+}
+
+.hero__proof {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--dark-ink-muted);
+  font-size: var(--step--1);
+}
+.hero__proof strong { color: var(--dark-ink); }
+
+/* --- Layered interface mockup --- */
+.hero__visual {
+  position: relative;
+  min-height: 340px;
+}
+.hero__visual .glow {
+  position: absolute;
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47,209,217,0.35), transparent 70%);
+  filter: blur(10px);
+  top: -10%;
+  right: 5%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.mockup-panel {
+  position: absolute;
+  background: rgba(16, 27, 48, 0.75);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.05);
+  overflow: hidden;
+}
+.mockup-panel__bar {
+  display: flex;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.mockup-panel__bar span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+}
+.mockup-panel__body { padding: 16px; }
+.mockup-line {
+  height: 8px;
+  border-radius: 4px;
+  background: rgba(255,255,255,0.09);
+  margin-bottom: 10px;
+}
+.mockup-line--cyan { background: linear-gradient(90deg, var(--cyan), var(--cyan-deep)); box-shadow: 0 0 12px rgba(47,209,217,0.5); }
+.mockup-line--gold { background: var(--gold); }
+.mockup-line--short { width: 40%; }
+.mockup-line--med { width: 65%; }
+
+.mockup-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  margin-top: 10px;
+}
+.mockup-stat b { font-family: var(--font-display); font-size: 1.1rem; color: var(--dark-ink); }
+.mockup-stat span { font-size: 0.65rem; color: var(--cyan); font-weight: 600; }
+
+.mockup-panel--main {
+  position: relative;
+  width: min(420px, 92%);
+  z-index: 2;
+}
+.mockup-panel--back {
+  top: 12%;
+  right: 2%;
+  width: 200px;
+  transform: rotate(4deg);
+  opacity: 0.9;
+  z-index: 1;
+}
+.mockup-panel--code {
+  bottom: -8%;
+  left: 4%;
+  width: 230px;
+  transform: rotate(-3deg);
+  z-index: 3;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--cyan);
+}
+
+/* ---- Logo cloud (real clients) ---- */
+.logo-cloud {
+  background: var(--paper-raised);
+  border-bottom: 1px solid rgba(15,21,34,0.06);
+  padding-block: 2rem;
+}
+.logo-cloud__label {
+  font-size: var(--step--1);
+  color: var(--paper-ink-muted);
+  margin-bottom: 1.25rem;
+  text-align: center;
+}
+.logo-cloud__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem 3rem;
+}
+.logo-cloud__item {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--step-0);
+  color: var(--paper-ink);
+  opacity: 0.55;
+  filter: grayscale(1);
+  transition: opacity var(--dur-fast) var(--ease), filter var(--dur-fast) var(--ease);
+}
+.logo-cloud__item:hover { opacity: 1; filter: grayscale(0); }
+
+.trust-strip {
+  background: var(--paper-raised);
+  border-bottom: 1px solid rgba(15,21,34,0.06);
+}
+.trust-strip__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 2.5rem;
+  justify-content: space-between;
+  padding-block: 1.5rem;
+}
+.trust-strip__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  color: var(--paper-ink-muted);
+  font-size: var(--step--1);
+}
+.trust-strip__item svg { color: var(--cyan-deep); flex-shrink: 0; }
+
+@media (min-width: 900px) {
+  .hero__grid {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 2rem;
+  }
+}

@@ -1,0 +1,22 @@
+@media (min-width: 640px) {
+  .card-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .about-grid { grid-template-columns: 1.2fr 0.8fr; }
+  .card-grid { grid-template-columns: repeat(3, 1fr); }
+  .process-list { grid-template-columns: 1fr 1fr; column-gap: 3rem; }
+  .process-item { border-top: 1px solid var(--ink-700) !important; }
+}
+
+@media (max-width: 599px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .cta-band { text-align: center; justify-content: center; flex-direction: column; }
+  .cta-band__actions { justify-content: center; width: 100%; }
+  .cta-band__actions .btn { flex: 1; }
+}
+
+@media (max-width: 480px) {
+  .hero__actions .btn,
+  .trust-strip__row { justify-content: center; }
+}

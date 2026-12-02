@@ -1,0 +1,48 @@
+:root {
+  /* ---- Color: Navy / Gold / Cyan ---- */
+  --ink-900: #0A1120;   /* primary dark background */
+  --ink-800: #101B30;   /* secondary dark surface (cards on dark) */
+  --ink-700: #1B2A47;   /* borders/dividers on dark */
+  --paper: #F6F8FB;     /* light section background */
+  --paper-raised: #FFFFFF;
+  --paper-ink: #0F1522; /* body text on light */
+  --paper-ink-muted: #4A5568;
+  --dark-ink-muted: #9AA8C0; /* body text on dark, muted */
+  --dark-ink: #EAF0FA;       /* body text on dark, primary */
+
+  --gold: #C9A24B;       /* premium accent — sparing use */
+  --gold-soft: #E8D9B0;
+  --cyan: #2FD1D9;       /* tech / interactive accent */
+  --cyan-deep: #1AA7AE;
+
+  --success: #2FAE66;
+  --error: #D64545;
+
+  /* ---- Type ---- */
+  --font-display: 'Sora', 'Segoe UI', sans-serif;
+  --font-body: 'IBM Plex Sans', 'Segoe UI', sans-serif;
+
+  --step--1: clamp(0.83rem, 0.8rem + 0.15vw, 0.9rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --step-1:  clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
+  --step-2:  clamp(1.5rem, 1.3rem + 0.8vw, 1.9rem);
+  --step-3:  clamp(1.9rem, 1.6rem + 1.4vw, 2.6rem);
+  --step-4:  clamp(2.4rem, 1.9rem + 2.2vw, 3.6rem);
+  --step-5:  clamp(3rem, 2.2rem + 3.6vw, 4.6rem);
+
+  /* ---- Layout ---- */
+  --content-max: 1200px;
+  --content-pad: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 150ms;
+  --dur-base: 280ms;
+  --dur-slow: 600ms;
+
+  /* ---- Elevation ---- */
+  --shadow-card: 0 1px 2px rgba(10, 17, 32, 0.06), 0 8px 24px rgba(10, 17, 32, 0.06);
+  --shadow-card-hover: 0 2px 4px rgba(10, 17, 32, 0.08), 0 14px 32px rgba(10, 17, 32, 0.10);
+}

@@ -1,0 +1,85 @@
+.contact-layout {
+  display: grid;
+  gap: 3rem;
+}
+
+.form-field {
+  margin-bottom: 1.3rem;
+}
+.form-field label {
+  display: block;
+  font-weight: 600;
+  font-size: var(--step--1);
+  margin-bottom: 0.4rem;
+  color: var(--paper-ink);
+}
+.form-field .required { color: var(--error); }
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(15,21,34,0.15);
+  background: var(--paper-raised);
+  color: var(--paper-ink);
+  font: inherit;
+  font-size: var(--step--1);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--cyan-deep);
+  box-shadow: 0 0 0 3px rgba(47, 209, 217, 0.15);
+}
+.form-field input[aria-invalid="true"],
+.form-field select[aria-invalid="true"],
+.form-field textarea[aria-invalid="true"] {
+  border-color: var(--error);
+}
+.form-field textarea { resize: vertical; min-height: 140px; }
+
+.form-row {
+  display: grid;
+  gap: 1.3rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) {
+  .form-row--2 { grid-template-columns: 1fr 1fr; }
+}
+
+.form-status {
+  display: none;
+  margin-top: 1rem;
+  font-weight: 600;
+  font-size: var(--step--1);
+}
+
+.honeypot-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-info-card {
+  background: var(--ink-800);
+  border: 1px solid var(--ink-700);
+  border-radius: var(--radius);
+  padding: 1.85rem;
+  color: var(--dark-ink);
+}
+.contact-info-card h3 { color: var(--dark-ink); font-size: var(--step-1); }
+.contact-info-card ul { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.contact-info-card li { display: flex; gap: 0.75rem; align-items: flex-start; font-size: var(--step--1); color: var(--dark-ink-muted); }
+.contact-info-card li svg { color: var(--cyan); flex-shrink: 0; margin-top: 2px; }
+.contact-info-card a { color: var(--dark-ink); font-weight: 600; }
+.contact-info-card a:hover { color: var(--cyan); }
+
+@media (min-width: 900px) {
+  .contact-layout { grid-template-columns: 1.4fr 1fr; }
+}
