@@ -1,6 +1,5 @@
 <?php
-require_once '../includes/functions.php';
-//require_once __DIR__ . '../includes/functions.php';
+require_once __DIR__ . '/../includes/functions.php';
 
 $service = [
     'slug' => 'website-development',
@@ -39,14 +38,17 @@ $service = [
         ['What information do you need from me to start?', 'Your business details, any existing branding, examples of sites you like, and a sense of what you want visitors to do on your site. We\'ll guide you through the rest.'],
     ],
     'related' => [
-        ['Web Hosting', 'services/web-hosting.php'],
-        ['Domain Registration', 'services/domain-registration.php'],
+        ['Web Hosting', '/services/web-hosting.php'],
+        ['Domain Registration', '/services/domain-registration.php'],
         ['Web Application Development', '/services/web-application-development.php'],
-        ['Digital Marketing', 'services/digital-marketing.php'],
+        ['Digital Marketing', '/services/digital-marketing.php'],
     ],
     'whatsapp_context' => 'website',
     'cta_label' => 'Get a Website Quote',
 ];
 
-require '../includes/service-page-template.php';
-//require __DIR__ . '../includes/service-page-template.php';
+require __DIR__ . '/../includes/service-page-template.php';
+
+// This is a service page, not a solution page — clear any solution data so
+// the directory-aware header always picks the Services trail.
+unset($solution);

@@ -4,16 +4,29 @@ require_once __DIR__ . '/includes/csrf.php';
 $page_title       = 'Contact Us — Start Your Project | Mart Code I.T Limited';
 $meta_description = 'Get in touch with Mart Code I.T Limited to discuss your website, software or hosting project. Reach us by form, email or WhatsApp.';
 $canonical_path   = '/contact.php';
+$header_breadcrumbs = [
+    ['label' => 'Contact'],
+];
 require __DIR__ . '/includes/header.php';
 
 $prefillService = $_GET['service'] ?? '';
 $prefillPackage = $_GET['package'] ?? '';
+// Product links on the homepage (/contact.php?product=StockPulse) express
+// interest in a specific product rather than a service category.
+$prefillProduct = isset($_GET['product']) && is_string($_GET['product']) ? trim($_GET['product']) : '';
 $serviceOptions = ['Website Development', 'Custom Software', 'Web Application', 'Mobile Application', 'Hosting', 'Domain', 'Digital Marketing', 'Other'];
-?>
 
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <div class="container"><ol><li><a href="/">Home</a></li><li aria-current="page">Contact</li></ol></div>
-</nav>
+$prefillIntro = '';
+if ($prefillProduct !== '') {
+    $prefillIntro = "I'm interested in {$prefillProduct}. ";
+} elseif ($prefillPackage !== '') {
+    $prefillIntro = "I'm interested in the {$prefillPackage} package. ";
+}
+
+// A prefilled intro counts as real content, so the required message field
+// must not be rejected by the browser as empty on first submit.
+$messageHasLength = function_exists('mb_strlen') ? mb_strlen(trim($prefillIntro)) >= 10 : strlen(trim($prefillIntro)) >= 10;
+?>
 
 <section class="service-hero">
   <div class="container">
@@ -26,7 +39,7 @@ $serviceOptions = ['Website Development', 'Custom Software', 'Web Application', 
 <section class="section">
   <div class="container contact-layout">
     <div>
-      <form id="contact-form" novalidate>
+      <form id="contact-form" method="post" action="<?= h(url('/api/contact.php')) ?>" novalidate>
         <input type="hidden" name="csrf_token" value="<?= h(csrf_token()) ?>">
         <div class="honeypot-field" aria-hidden="true">
           <label for="website_url">Leave this field empty</label>
@@ -91,7 +104,22 @@ $serviceOptions = ['Website Development', 'Custom Software', 'Web Application', 
 
         <div class="form-field">
           <label for="message">Message <span class="required">*</span></label>
-          <textarea id="message" name="message" required placeholder="<?= $prefillPackage ? h("I'm interested in the {$prefillPackage} package. ") : '' ?>Tell us about your project..."><?= $prefillPackage ? h("I'm interested in the {$prefillPackage} package. ") : '' ?></textarea>
+          <textarea id="message" name="message" required placeholder="<?= h($prefillIntro) ?>Tell us about your project..."><?= h($prefillIntro) ?></textarea>
+          <?php if (!$messageHasLength): ?>
+            <p style="font-size:var(--step--1);color:var(--paper-ink-muted);margin-top:0.35rem;">Tell us a little more — at least a sentence about what you need.</p>
+          <?php endif; ?>
+          <script>
+            (function () {
+              var ta = document.getElementById('message');
+              if (!ta) return;
+              function check() {
+                var ok = ta.value.trim().length >= 10;
+                ta.setAttribute('aria-invalid', ok ? 'false' : 'true');
+              }
+              ta.addEventListener('input', check);
+              check();
+            })();
+          </script>
         </div>
 
         <button type="submit" class="btn btn--primary" style="width:100%;padding-block:1rem;">Send Project Request</button>
@@ -121,6 +149,6 @@ $serviceOptions = ['Website Development', 'Custom Software', 'Web Application', 
   </div>
 </section>
 
-<script src="/assets/js/contact-form.js" defer></script>
+<script src="<?= h(asset_url('js/contact-form.js')) ?>" defer></script>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -1,12 +1,24 @@
+<?php
+/**
+ * Shared site footer — closes <main> opened by the header shell and emits
+ * the shared JavaScript. Loaded after the page body on every page.
+ *
+ * All links go through url() so they resolve identically from the homepage
+ * and from /services/, /solutions/ or /blog/.
+ */
+if (!function_exists('url')) {
+    require_once __DIR__ . '/functions.php';
+}
+?>
 </main>
 
 <footer class="site-footer">
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.php" class="brand" style="margin-bottom:1rem;">
+        <a href="<?= h(url('/')) ?>" class="brand" style="margin-bottom:1rem;">
           <!-- <span class="brand__mark" aria-hidden="true">M</span> -->
-          <span><img src="assets/images/martcodeit-logo.png" alt="<?= h(SITE_NAME) ?>"></span>
+          <span><img src="<?= h(asset_url('images/martcodeit-logo.png')) ?>" alt="<?= h(SITE_NAME) ?>"></span>
         </a>
         <p><?= h(SITE_LEGAL_NAME) ?> (RC: <?= h(SITE_RC_NUMBER) ?>) builds SaaS platforms, custom software and digital experiences for businesses, churches, creators and organisations.</p>
       </div>
@@ -14,12 +26,13 @@
       <div class="footer-col">
         <h4>Services</h4>
         <ul>
-          <li><a href="services/website-development.php">Website Development</a></li>
-          <li><a href="services/software-development.php">Custom Software</a></li>
-          <li><a href="services/web-application-development.php">Web Applications</a></li>
-          <li><a href="services/mobile-application-development.php">Mobile Applications</a></li>
-          <li><a href="services/web-hosting.php">Web Hosting</a></li>
-          <li><a href="services/domain-registration.php">Domain Registration</a></li>
+          <li><a href="<?= h(url('/services/website-development.php')) ?>">Website Development</a></li>
+          <li><a href="<?= h(url('/services/software-development.php')) ?>">Custom Software</a></li>
+          <li><a href="<?= h(url('/services/web-application-development.php')) ?>">Web Applications</a></li>
+          <li><a href="<?= h(url('/services/mobile-application-development.php')) ?>">Mobile Applications</a></li>
+          <li><a href="<?= h(url('/services/web-hosting.php')) ?>">Web Hosting</a></li>
+          <li><a href="<?= h(url('/hosting-plans.php')) ?>">Hosting Plans</a></li>
+          <li><a href="<?= h(url('/services/domain-registration.php')) ?>">Domain Registration</a></li>
         </ul>
       </div>
 
@@ -27,20 +40,20 @@
         <h4>Products</h4>
         <ul>
           <li><a href="https://www.churchflow.com.ng" target="_blank" rel="noopener">ChurchFlow</a></li>
-          <li><a href="index.php#platforms">StockPulse</a></li>
-          <li><a href="index.php#platforms">Growza</a></li>
-          <li><a href="index.php#platforms">Marttoon</a></li>
+          <li><a href="<?= h(url('/index.php#platforms')) ?>">StockPulse</a></li>
+          <li><a href="<?= h(url('/index.php#platforms')) ?>">Growza</a></li>
+          <li><a href="<?= h(url('/index.php#platforms')) ?>">Marttoon</a></li>
         </ul>
       </div>
 
       <div class="footer-col">
         <h4>Company</h4>
         <ul>
-          <li><a href="about.php">About MCIT</a></li>
-          <li><a href="portfolio.php">Portfolio</a></li>
-          <li><a href="pricing.php">Pricing</a></li>
-          <li><a href="blog.php">Blog</a></li>
-          <li><a href="contact.php">Contact</a></li>
+          <li><a href="<?= h(url('/about.php')) ?>">About MCIT</a></li>
+          <li><a href="<?= h(url('/portfolio.php')) ?>">Portfolio</a></li>
+          <li><a href="<?= h(url('/pricing.php')) ?>">Pricing</a></li>
+          <li><a href="<?= h(url('/blog.php')) ?>">Blog</a></li>
+          <li><a href="<?= h(url('/contact.php')) ?>">Contact</a></li>
         </ul>
       </div>
 
@@ -58,9 +71,9 @@
     <div class="footer-legal">
       <p>&copy; <?= h(date('Y')) ?> <?= h(SITE_LEGAL_NAME) ?>. RC: <?= h(SITE_RC_NUMBER) ?>. All rights reserved.</p>
       <ul>
-        <li><a href="privacy-policy.php">Privacy Policy</a></li>
-        <li><a href="terms-of-service.php">Terms of Service</a></li>
-        <li><a href="cookie-policy.php">Cookie Policy</a></li>
+        <li><a href="<?= h(url('/privacy-policy.php')) ?>">Privacy Policy</a></li>
+        <li><a href="<?= h(url('/terms-of-service.php')) ?>">Terms of Service</a></li>
+        <li><a href="<?= h(url('/cookie-policy.php')) ?>">Cookie Policy</a></li>
       </ul>
     </div>
   </div>
@@ -73,6 +86,12 @@
   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
 </button>
 
-<script src="assets/js/main.js" defer></script>
+<script src="<?= h(asset_url('js/main.js')) ?>" defer></script>
 </body>
 </html>
+<?php
+// The document is complete: re-arm the header guard so a page that runs
+// later in the same PHP process (local harness, or any future loop that
+// renders more than one page) still gets its own correctly scoped header.
+$header_shell_loaded = false;
+?>

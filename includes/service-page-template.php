@@ -22,18 +22,23 @@ $page_title       = $service['title'];
 $meta_description = $service['meta_description'];
 $canonical_path   = '/services/' . $service['slug'] . '.php';
 
-require __DIR__ . '/header.php';
-?>
+// Where the page's primary CTA goes. A service can point straight at its
+// dedicated destination (e.g. the hosting service page sends visitors to
+// /hosting-plans.php instead of the generic contact form) by setting
+// $service['cta_href']. When it is not set, the contact page is used as
+// before, with the service preselected if the page provides one.
+$service_cta_href = $service['cta_href']
+    ?? url('/contact.php' . (!empty($service['enquiry_service']) ? '?service=' . rawurlencode($service['enquiry_service']) : ''));
 
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <div class="container">
-    <ol>
-      <li><a href="">Home</a></li>
-      <li><a href="services.php">Services</a></li>
-      <li aria-current="page"><?= h($service['breadcrumb_label']) ?></li>
-    </ol>
-  </div>
-</nav>
+// Secondary hero CTA (e.g. hosting's "Talk to Our Team"). Its href is a raw
+// site path and is escaped once, at output, like every other link.
+$service_cta_secondary = $service['cta_secondary'] ?? null;
+
+// Header B: the directory-aware header. It derives the breadcrumb trail
+// from $service (see includes/service-header.php) and renders the same
+// shared header bar, CSS and navigation as every other page.
+require __DIR__ . '/service-header.php';
+?>
 
 <script type="application/ld+json">
 {
@@ -64,7 +69,10 @@ require __DIR__ . '/header.php';
     <h1><?= h($service['h1']) ?></h1>
     <p class="lede"><?= h($service['lede']) ?></p>
     <div class="service-hero__actions">
-      <a href="contact.php" class="btn btn--primary"><?= h($service['cta_label']) ?></a>
+      <a href="<?= h($service_cta_href) ?>" class="btn btn--primary"><?= h($service['cta_label']) ?></a>
+      <?php if (!empty($service_cta_secondary['label']) && !empty($service_cta_secondary['href'])): ?>
+        <a href="<?= h($service_cta_secondary['href']) ?>" class="btn btn--ghost-dark"><?= h($service_cta_secondary['label']) ?></a>
+      <?php endif; ?>
       <a href="#" data-whatsapp="<?= h($service['whatsapp_context']) ?>" class="btn btn--whatsapp">Chat on WhatsApp</a>
     </div>
   </div>
@@ -205,7 +213,7 @@ require __DIR__ . '/header.php';
     </div>
     <div class="related-services">
       <?php foreach ($service['related'] as $r): ?>
-        <a href="<?= h($r[1]) ?>"><?= h($r[0]) ?> →</a>
+        <a href="<?= h(url($r[1])) ?>"><?= h($r[0]) ?> →</a>
       <?php endforeach; ?>
     </div>
   </div>
@@ -220,7 +228,7 @@ require __DIR__ . '/header.php';
         <p>Tell us about your project and we'll respond with next steps.</p>
       </div>
       <div class="cta-band__actions">
-        <a href="contact.php" class="btn btn--primary"><?= h($service['cta_label']) ?></a>
+        <a href="<?= h($service_cta_href) ?>" class="btn btn--primary"><?= h($service['cta_label']) ?></a>
         <a href="#" data-whatsapp="<?= h($service['whatsapp_context']) ?>" class="btn btn--ghost-dark">Chat on WhatsApp</a>
       </div>
     </div>

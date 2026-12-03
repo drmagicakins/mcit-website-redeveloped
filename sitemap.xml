@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MCIT sitemap. /hosting-plans.php is the public hosting plan page;
+  /hosting-enquiry.php is a form page and is intentionally omitted.
+  Update <lastmod> when the corresponding page's content changes.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://mcitng.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://mcitng.com/about.php</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mcitng.com/services.php</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mcitng.com/services/website-development.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/services/software-development.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/services/web-application-development.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/services/mobile-application-development.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/services/web-hosting.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/hosting-plans.php</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mcitng.com/services/domain-registration.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/services/digital-marketing.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/services/social-media-management.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/services/media-and-creative.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/solutions.php</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mcitng.com/solutions/school-management.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/solutions/business-automation.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/solutions/payroll-hr.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/solutions/inventory-management.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/solutions/crm-systems.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/solutions/custom-business-systems.php</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/portfolio.php</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mcitng.com/pricing.php</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://mcitng.com/blog.php</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://mcitng.com/blog/how-much-does-a-website-cost-in-nigeria.php</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcitng.com/blog/how-to-choose-a-website-development-company-in-lagos.php</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcitng.com/blog/website-vs-web-application.php</loc><changefreq>yearly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://mcitng.com/contact.php</loc><changefreq>yearly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://mcitng.com/privacy-policy.php</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://mcitng.com/terms-of-service.php</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://mcitng.com/cookie-policy.php</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

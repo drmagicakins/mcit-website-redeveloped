@@ -21,6 +21,50 @@ define('SITE_URL', getenv('SITE_URL') ?: 'https://mcitng.com');
 define('SITE_TAGLINE', 'Software that moves business forward.');
 
 // ---------------------------------------------------------------
+// Base path (root-absolute URL helpers)
+// ---------------------------------------------------------------
+// Every link, stylesheet, script and image is emitted as a ROOT-ABSOLUTE
+// path (e.g. /assets/css/header.css) rather than a path relative to the
+// current file. This is what makes the same shared header work from the
+// document root, from /services/, from /solutions/ and from /blog/ without
+// any page needing to know its own depth.
+//
+// BASE_PATH is derived automatically so the site also works when deployed
+// inside a sub-directory (e.g. /mcit-test). In a normal document-root
+// deployment it is simply ''. Override with the BASE_PATH environment
+// variable only if auto-detection cannot be used (e.g. an unusual rewrite).
+define('BASE_PATH', getenv('BASE_PATH') !== false
+    ? rtrim(getenv('BASE_PATH'), '/')
+    : mcit_detect_base_path());
+
+/**
+ * Work out the web path the project root is served from, using the PHP
+ * filesystem path of this file (the project root is config.php's parent
+ * directory). Filesystem paths and browser URLs are different things —
+ * this function maps one to the other, it does not assume the two are equal.
+ */
+function mcit_detect_base_path(): string
+{
+    $root = dirname(__DIR__);
+    if (!empty($_SERVER['DOCUMENT_ROOT'])) {
+        $docRoot = realpath($_SERVER['DOCUMENT_ROOT']);
+        $projectRoot = realpath($root);
+        if ($docRoot !== false && $projectRoot !== false) {
+            $docRoot = str_replace('\\', '/', rtrim($docRoot, '/'));
+            $projectRoot = str_replace('\\', '/', rtrim($projectRoot, '/'));
+            if (stripos($projectRoot, $docRoot) === 0) {
+                return rtrim(substr($projectRoot, strlen($docRoot)), '/');
+            }
+        }
+    }
+
+    // CLI / no document root: derive the base from the executing script
+    // relative to the project root (e.g. /services/website-development.php
+    // with a root of 1 directory above, or simply '' when unknown).
+    return '';
+}
+
+// ---------------------------------------------------------------
 // Contact
 // ---------------------------------------------------------------
 // Primary inbox for project enquiries submitted through the site.

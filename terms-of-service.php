@@ -6,7 +6,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  <div class="container"><ol><li><a href="/">Home</a></li><li aria-current="page">Terms of Service</li></ol></div>
+  <div class="container"><ol><li><a href="<?= h(url('/')) ?>">Home</a></li><li aria-current="page">Terms of Service</li></ol></div>
 </nav>
 
 <section class="section section--tight">

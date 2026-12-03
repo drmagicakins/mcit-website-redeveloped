@@ -12,8 +12,8 @@ require __DIR__ . '/includes/header.php';
     <h1>This page went offline.</h1>
     <p class="hero__lede" style="margin-inline:auto;">The page you're looking for could not be found. It may have been moved, renamed, or never existed.</p>
     <div class="hero__actions" style="justify-content:center;">
-      <a href="/" class="btn btn--primary">Back Home</a>
-      <a href="/contact.php" class="btn btn--ghost-dark">Contact MCIT</a>
+      <a href="<?= h(url('/')) ?>" class="btn btn--primary">Back Home</a>
+      <a href="<?= h(url('/contact.php')) ?>" class="btn btn--ghost-dark">Contact MCIT</a>
     </div>
   </div>
 </section>

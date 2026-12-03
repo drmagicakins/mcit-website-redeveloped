@@ -3,5 +3,6 @@ Allow: /
 Disallow: /api/
 Disallow: /includes/
 Disallow: /storage/
+Disallow: /tools/
 
 Sitemap: https://mcitng.com/sitemap.xml

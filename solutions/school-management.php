@@ -48,3 +48,7 @@ $solution = [
 ];
 
 require __DIR__ . '/../includes/solution-page-template.php';
+
+// This is a solution page, not a service page — clear any service data so
+// the directory-aware header always picks the Solutions trail.
+unset($service);

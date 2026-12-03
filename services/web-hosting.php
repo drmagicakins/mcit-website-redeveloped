@@ -44,6 +44,13 @@ $service = [
     ],
     'whatsapp_context' => 'hosting',
     'cta_label' => 'View Hosting Plans',
+    // Hosting's primary CTA opens the plan comparison page; a secondary
+    // CTA covers visitors who would rather talk to a person first.
+    'cta_href' => url('/hosting-plans.php'),
+    'cta_secondary' => [
+        'label' => 'Talk to Our Team',
+        'href' => url('/contact.php?service=Hosting'),
+    ],
 ];
 
 require __DIR__ . '/../includes/service-page-template.php';

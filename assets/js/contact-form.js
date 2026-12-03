@@ -1,8 +1,13 @@
 (function () {
   'use strict';
 
-  var form = document.getElementById('contact-form');
+  var form = document.getElementById('contact-form') || document.getElementById('hosting-enquiry-form');
   if (!form) return;
+
+  // Each form names its own processing endpoint in its action attribute,
+  // so this one script serves both the project-enquiry and hosting-enquiry
+  // forms without duplicating the AJAX/validation code.
+  var endpoint = form.getAttribute('action') || '/api/contact.php';
 
   var submitBtn = form.querySelector('[type="submit"]');
   var statusBox = document.getElementById('form-status');
@@ -50,7 +55,7 @@
 
     var formData = new FormData(form);
 
-    fetch('/api/contact.php', {
+    fetch(endpoint, {
       method: 'POST',
       body: formData,
       headers: { 'X-Requested-With': 'XMLHttpRequest' }
@@ -59,7 +64,13 @@
       .then(function (result) {
         if (result.data.success) {
           setStatus('success', result.data.message);
+          // Keep the chosen hosting plan selected after a successful send:
+          // form.reset() would silently jump the select back to the first
+          // option, which reads as if the visitor's choice was lost.
+          var planSelect = form.querySelector('select[name="plan"]');
+          var keepPlan = planSelect ? planSelect.value : null;
           form.reset();
+          if (planSelect && keepPlan !== null) planSelect.value = keepPlan;
         } else {
           setStatus('error', result.data.message || 'Something went wrong. Please try again.');
           if (result.data.errors) showFieldErrors(result.data.errors);

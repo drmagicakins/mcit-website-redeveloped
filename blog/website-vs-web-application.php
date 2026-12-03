@@ -33,4 +33,8 @@ $post = [
     ],
 ];
 
+// Clear service/solution data BEFORE the template renders the header, so
+// the directory-aware header always picks the Blog trail.
+unset($service, $solution);
+
 require __DIR__ . '/../includes/blog-post-template.php';

@@ -13,18 +13,10 @@ $page_title       = $post['title'] . ' | Mart Code I.T Limited Blog';
 $meta_description = $post['meta_description'];
 $canonical_path   = '/blog/' . $post['slug'] . '.php';
 
-require __DIR__ . '/header.php';
+// Header B: directory-aware header; builds the Blog > article breadcrumb
+// trail from $post.
+require __DIR__ . '/service-header.php';
 ?>
-
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <div class="container">
-    <ol>
-      <li><a href="/">Home</a></li>
-      <li><a href="/blog.php">Blog</a></li>
-      <li aria-current="page"><?= h($post['title']) ?></li>
-    </ol>
-  </div>
-</nav>
 
 <article class="section section--tight">
   <div class="container" style="max-width:760px;">
@@ -56,7 +48,7 @@ require __DIR__ . '/header.php';
         <p style="color:var(--dark-ink-muted);">Talk to MCIT about your specific project.</p>
       </div>
       <div class="cta-band__actions">
-        <a href="/contact.php" class="btn btn--primary">Start a Project</a>
+        <a href="<?= h(url('/contact.php?service=Custom+Software')) ?>" class="btn btn--primary">Start a Project</a>
         <a href="#" data-whatsapp="general" class="btn btn--ghost-dark">Chat on WhatsApp</a>
       </div>
     </div>
@@ -69,7 +61,7 @@ require __DIR__ . '/header.php';
     <div class="section-head"><span class="pill"><span class="dot"></span> Related</span><h2>You may also find useful</h2></div>
     <div class="related-services">
       <?php foreach ($post['related'] as $r): ?>
-        <a href="<?= h($r[1]) ?>"><?= h($r[0]) ?> →</a>
+        <a href="<?= h(url($r[1])) ?>"><?= h($r[0]) ?> →</a>
       <?php endforeach; ?>
     </div>
   </div>

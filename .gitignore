@@ -1,0 +1,13 @@
+# Local QA harnesses and screenshots — never deployed.
+/tools/
+/tmp/
+/qa-mobile-all.mjs
+
+# Manual pre-change backups.
+/backups/
+
+# Runtime data written by the contact and hosting enquiry endpoints.
+/storage/*.log
+
+# Vendor directory if Composer is ever used instead of the vendored PHPMailer.
+/vendor/

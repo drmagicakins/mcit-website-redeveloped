@@ -18,18 +18,16 @@ $page_title       = $solution['title'];
 $meta_description = $solution['meta_description'];
 $canonical_path   = '/solutions/' . $solution['slug'] . '.php';
 
-require __DIR__ . '/header.php';
-?>
+// Solution enquiries are handled as Custom Software requests, so the contact
+// form opens with that service already selected instead of a blank dropdown.
+$solution_cta_href = $solution['cta_href']
+    ?? url('/contact.php?service=' . rawurlencode($solution['enquiry_service'] ?? 'Custom Software'));
 
-<nav class="breadcrumbs" aria-label="Breadcrumb">
-  <div class="container">
-    <ol>
-      <li><a href="/">Home</a></li>
-      <li><a href="/solutions.php">Solutions</a></li>
-      <li aria-current="page"><?= h($solution['breadcrumb_label']) ?></li>
-    </ol>
-  </div>
-</nav>
+// Header B: the directory-aware header. It derives the breadcrumb trail
+// from $solution (see includes/service-header.php) and renders the same
+// shared header bar, CSS and navigation as every other page.
+require __DIR__ . '/service-header.php';
+?>
 
 <script type="application/ld+json">
 {
@@ -50,7 +48,7 @@ require __DIR__ . '/header.php';
     <p class="lede"><?= h($solution['lede']) ?></p>
     <p style="color:var(--gold);font-size:var(--step--1);font-weight:600;">Configurable solution — built and adapted around your organisation's specific requirements.</p>
     <div class="service-hero__actions">
-      <a href="/contact.php" class="btn btn--primary"><?= h($solution['cta_label']) ?></a>
+      <a href="<?= h($solution_cta_href) ?>" class="btn btn--primary"><?= h($solution['cta_label']) ?></a>
       <a href="#" data-whatsapp="<?= h($solution['whatsapp_context']) ?>" class="btn btn--whatsapp">Chat on WhatsApp</a>
     </div>
   </div>
@@ -137,7 +135,7 @@ require __DIR__ . '/header.php';
     </div>
     <div class="related-services">
       <?php foreach ($solution['related'] as $r): ?>
-        <a href="<?= h($r[1]) ?>"><?= h($r[0]) ?> →</a>
+        <a href="<?= h(url($r[1])) ?>"><?= h($r[0]) ?> →</a>
       <?php endforeach; ?>
     </div>
   </div>
@@ -152,7 +150,7 @@ require __DIR__ . '/header.php';
         <p>Tell us about your organisation and we'll advise on the right approach.</p>
       </div>
       <div class="cta-band__actions">
-        <a href="/contact.php" class="btn btn--primary"><?= h($solution['cta_label']) ?></a>
+        <a href="<?= h($solution_cta_href) ?>" class="btn btn--primary"><?= h($solution['cta_label']) ?></a>
         <a href="#" data-whatsapp="<?= h($solution['whatsapp_context']) ?>" class="btn btn--ghost-dark">Chat on WhatsApp</a>
       </div>
     </div>

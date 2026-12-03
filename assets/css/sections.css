@@ -245,6 +245,6 @@
   align-items: center;
   justify-content: space-between;
 }
-.cta-band h2 { margin-bottom: 0.4rem; }
+.cta-band h2 { margin-bottom: 0.4rem; color: var(--dark-ink); }
 .cta-band p { margin-bottom: 0; color: var(--dark-ink-muted); }
 .cta-band__actions { display: flex; gap: 0.85rem; flex-wrap: wrap; }

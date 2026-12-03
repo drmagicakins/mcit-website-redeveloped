@@ -6,7 +6,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  <div class="container"><ol><li><a href="/">Home</a></li><li aria-current="page">Pricing</li></ol></div>
+  <div class="container"><ol><li><a href="<?= h(url('/')) ?>">Home</a></li><li aria-current="page">Pricing</li></ol></div>
 </nav>
 
 <section class="service-hero">
@@ -35,7 +35,7 @@ require __DIR__ . '/includes/header.php';
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Content management enabled</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>1 domain, 1 MySQL database</li>
         </ul>
-        <a href="/contact.php?service=Website+Development&package=Bronze" class="btn btn--outline">Choose Bronze</a>
+        <a href="<?= h(url('/contact.php?service=Website+Development&package=Bronze')) ?>" class="btn btn--outline">Choose Bronze</a>
       </div>
       <div class="price-card price-card--featured">
         <p class="price-card__name">Silver</p>
@@ -46,7 +46,7 @@ require __DIR__ . '/includes/header.php';
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>5 MySQL databases</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Corporate hosting plan included</li>
         </ul>
-        <a href="/contact.php?service=Website+Development&package=Silver" class="btn btn--primary">Choose Silver</a>
+        <a href="<?= h(url('/contact.php?service=Website+Development&package=Silver')) ?>" class="btn btn--primary">Choose Silver</a>
       </div>
       <div class="price-card">
         <p class="price-card__name">Business</p>
@@ -57,7 +57,7 @@ require __DIR__ . '/includes/header.php';
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>20 MySQL databases</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Corporate hosting plan included</li>
         </ul>
-        <a href="/contact.php?service=Website+Development&package=Business" class="btn btn--outline">Choose Business</a>
+        <a href="<?= h(url('/contact.php?service=Website+Development&package=Business')) ?>" class="btn btn--outline">Choose Business</a>
       </div>
       <div class="price-card">
         <p class="price-card__name">Platinum</p>
@@ -68,7 +68,7 @@ require __DIR__ . '/includes/header.php';
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Unlimited MySQL databases</li>
           <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 6L9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Premium hosting plan included</li>
         </ul>
-        <a href="/contact.php?service=Website+Development&package=Platinum" class="btn btn--outline">Choose Platinum</a>
+        <a href="<?= h(url('/contact.php?service=Website+Development&package=Platinum')) ?>" class="btn btn--outline">Choose Platinum</a>
       </div>
     </div>
   </div>
@@ -86,25 +86,25 @@ require __DIR__ . '/includes/header.php';
         <h3>Web Hosting</h3>
         <p>Linux and Windows hosting plans, from an entry-level Starter tier up to a higher-capacity Professional tier.</p>
         <p style="color:var(--dark-ink);font-family:var(--font-display);font-weight:700;font-size:var(--step-1);">From $9/mo</p>
-        <a href="/services/web-hosting.php" class="card__link">View hosting details →</a>
+        <a href="<?= h(url('/hosting-plans.php')) ?>" class="card__link">View hosting plans →</a>
       </article>
       <article class="card">
         <h3>SSL Certificates</h3>
         <p>Secure your site with an SSL certificate, priced by certificate type and validation level.</p>
         <p style="color:var(--dark-ink);font-family:var(--font-display);font-weight:700;font-size:var(--step-1);">₦8,500 – ₦50,000/yr</p>
-        <a href="/contact.php?service=Hosting" class="card__link">Ask about SSL →</a>
+        <a href="<?= h(url('/contact.php?service=Hosting')) ?>" class="card__link">Ask about SSL →</a>
       </article>
       <article class="card">
         <h3>Business Email</h3>
         <p>Branded email addresses on your own domain, priced by mailbox count and storage.</p>
         <p style="color:var(--dark-ink);font-family:var(--font-display);font-weight:700;font-size:var(--step-1);">₦54,800 – ₦290,000/yr</p>
-        <a href="/contact.php?service=Hosting" class="card__link">Ask about email →</a>
+        <a href="<?= h(url('/contact.php?service=Hosting')) ?>" class="card__link">Ask about email →</a>
       </article>
       <article class="card">
         <h3>Domain Registration</h3>
         <p>Nigerian (.com.ng, .org.ng, .edu.ng) and international domain names.</p>
         <p style="color:var(--dark-ink);font-family:var(--font-display);font-weight:700;font-size:var(--step-1);">Request a quote</p>
-        <a href="/services/domain-registration.php" class="card__link">View domain details →</a>
+        <a href="<?= h(url('/services/domain-registration.php')) ?>" class="card__link">View domain details →</a>
       </article>
     </div>
   </div>
@@ -115,7 +115,7 @@ require __DIR__ . '/includes/header.php';
   <div class="container" style="max-width:800px;">
     <h2>Custom software, web applications &amp; business solutions</h2>
     <p class="lede">Custom software, web applications, mobile apps and configurable business solutions (school management, payroll, inventory, CRM and similar systems) are scoped and quoted individually based on your specific requirements — there's no fixed price list for these, since no two projects are the same.</p>
-    <a href="/contact.php?service=Custom+Software" class="btn btn--primary">Request a Custom Quote</a>
+    <a href="<?= h(url('/contact.php?service=Custom+Software')) ?>" class="btn btn--primary">Request a Custom Quote</a>
   </div>
 </section>
 
@@ -127,7 +127,7 @@ require __DIR__ . '/includes/header.php';
         <p>Request a Custom Quote and we'll get back to you with next steps.</p>
       </div>
       <div class="cta-band__actions">
-        <a href="/contact.php" class="btn btn--primary">Request a Custom Quote</a>
+        <a href="<?= h(url('/contact.php')) ?>" class="btn btn--primary">Request a Custom Quote</a>
         <a href="#" data-whatsapp="pricing" class="btn btn--ghost-dark">Chat on WhatsApp</a>
       </div>
     </div>

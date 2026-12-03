@@ -11,6 +11,8 @@ mcit-website/
 ├── index.php                  Homepage
 ├── about.php, services.php, solutions.php, portfolio.php,
 │   pricing.php, blog.php, contact.php, 404.php
+├── hosting-plans.php          Web Hosting Plans (compare + choose)
+├── hosting-enquiry.php        Hosting enquiry form for the selected plan
 ├── privacy-policy.php, terms-of-service.php, cookie-policy.php
 ├── services/                  9 individual service pages
 ├── solutions/                 6 individual solution pages
@@ -18,6 +20,7 @@ mcit-website/
 ├── includes/
 │   ├── config.php             ALL site constants — contact email, WhatsApp number, SMTP
 │   ├── functions.php          Shared helpers (escaping, WhatsApp links, etc.)
+│   ├── hosting-plans.php      SINGLE SOURCE OF TRUTH for hosting plans/prices
 │   ├── csrf.php                CSRF token generation/verification
 │   ├── mailer.php             PHPMailer wrapper (notification + confirmation emails)
 │   ├── phpmailer/             Vendored PHPMailer source (no Composer required)
@@ -26,6 +29,7 @@ mcit-website/
 │       blog-post-template.php    Reusable data-driven page templates
 ├── api/
 │   └── contact.php            Form processing endpoint (validation, CSRF, honeypot, email)
+│   └── hosting-enquiry.php    Hosting enquiry endpoint (validates plan slug server-side)
 ├── assets/
 │   ├── css/                   variables, base, typography, header, hero, sections,
 │   │                          service-page, contact, footer, responsive
@@ -95,6 +99,21 @@ The form is fully built and tested, but without SMTP credentials it will show "W
 ## 6. WhatsApp Configuration
 
 Already wired to `09043212319` throughout the site — floating button, header CTA, mobile menu, every service/solution CTA, and the pricing page. To change the number later, edit **one line** in `includes/config.php` (`WHATSAPP_NUMBER`) — nothing else needs to change.
+
+---
+
+## 6a. Hosting Plans
+
+The hosting plan cards, comparison table, plan dropdown and **server-side plan validation** all read from `includes/hosting-plans.php`. There is no other place in the codebase that defines a plan name, price or allowance.
+
+**Publishing real plan details.** The site previously advertised hosting only as "Starter" and "Professional" tiers plus "From $9/mo"; no per-tier price list or disk/bandwidth/email/database allowances exist in the source. Those values must come from MCIT's hosting provider:
+
+1. Open `includes/hosting-plans.php`.
+2. For each plan under `$raw`, fill in the real numbers in `'comparison'` (storage, bandwidth, websites, emails, databases, ssl, control_panel, server), set `'price'` and `'period'`, then set `'verified' => true`.
+3. Until a value is filled in, the page shows a neutral "Details on enquiry" / "On request" instead of a made-up figure. Never leave a guessed number in.
+4. Set `'active' => false` to hide a plan everywhere without deleting it.
+
+Adding a third plan is a matter of adding one more entry — the cards, table columns and plan dropdown all derive from the array.
 
 ---
 

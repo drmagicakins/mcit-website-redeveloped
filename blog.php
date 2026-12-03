@@ -27,7 +27,7 @@ $posts = [
 ?>
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  <div class="container"><ol><li><a href="/">Home</a></li><li aria-current="page">Blog</li></ol></div>
+  <div class="container"><ol><li><a href="<?= h(url('/')) ?>">Home</a></li><li aria-current="page">Blog</li></ol></div>
 </nav>
 
 <section class="service-hero">

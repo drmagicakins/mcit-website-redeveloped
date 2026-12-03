@@ -6,7 +6,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  <div class="container"><ol><li><a href="/">Home</a></li><li aria-current="page">Privacy Policy</li></ol></div>
+  <div class="container"><ol><li><a href="<?= h(url('/')) ?>">Home</a></li><li aria-current="page">Privacy Policy</li></ol></div>
 </nav>
 
 <section class="section section--tight">
@@ -24,7 +24,7 @@ require __DIR__ . '/includes/header.php';
     <p><em>[Placeholder — confirm and list any third-party services used, e.g. analytics, email delivery providers, before publishing.]</em></p>
 
     <h2>4. Cookies</h2>
-    <p>See our <a href="/cookie-policy.php">Cookie Policy</a> for details on how this website uses cookies.</p>
+    <p>See our <a href="<?= h(url('/cookie-policy.php')) ?>">Cookie Policy</a> for details on how this website uses cookies.</p>
 
     <h2>5. Data security</h2>
     <p>We take reasonable technical measures to protect information submitted through this website, including input validation and secure form handling. However, no method of transmission over the internet is completely secure.</p>

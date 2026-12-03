@@ -6,7 +6,7 @@ require __DIR__ . '/includes/header.php';
 ?>
 
 <nav class="breadcrumbs" aria-label="Breadcrumb">
-  <div class="container"><ol><li><a href="/">Home</a></li><li aria-current="page">Portfolio</li></ol></div>
+  <div class="container"><ol><li><a href="<?= h(url('/')) ?>">Home</a></li><li aria-current="page">Portfolio</li></ol></div>
 </nav>
 
 <section class="service-hero">
@@ -118,7 +118,7 @@ require __DIR__ . '/includes/header.php';
         <p>Tell us about what you're trying to build and we'll get back to you with next steps.</p>
       </div>
       <div class="cta-band__actions">
-        <a href="/contact.php" class="btn btn--primary">Start Your Project</a>
+        <a href="<?= h(url('/contact.php')) ?>" class="btn btn--primary">Start Your Project</a>
         <a href="#" data-whatsapp="general" class="btn btn--ghost-dark">Chat on WhatsApp</a>
       </div>
     </div>

@@ -63,9 +63,63 @@ function is_active_nav(string $path): bool
 }
 
 /**
- * Simple absolute-URL builder from a site-relative path.
+ * Central URL builder. Every internal link and every asset reference in the
+ * site goes through url(), site_url() or asset_url() so a page never has to
+ * guess its own depth inside the directory tree.
+ *
+ * Internal URLs are ROOT-ABSOLUTE (they start with the base path, normally
+ * just "/"), which a browser resolves against the site root — never against
+ * the current directory. That is why /services/website-development.php and
+ * the homepage can share one header.
+ *
+ * Absolute (http, https, //, mailto:, tel:) and fragment-only values are
+ * returned untouched.
+ */
+function url(string $path = ''): string
+{
+    $path = trim($path);
+
+    if ($path === '' || $path === '#') {
+        return $path;
+    }
+
+    // Already absolute or an anchor-only link — leave as-is.
+    if (preg_match('#^([a-z][a-z0-9+.-]*:|//)#i', $path) || $path[0] === '#') {
+        return $path;
+    }
+
+    // Split any ?query / #fragment off so the base path is only applied to
+    // the path portion.
+    $suffix = '';
+    $split  = strcspn($path, '?#');
+    if ($split < strlen($path)) {
+        $suffix = substr($path, $split);
+        $path   = substr($path, 0, $split);
+    }
+
+    $base = BASE_PATH . '/' . ltrim($path, '/');
+
+    // Collapse duplicate slashes but keep the scheme-free leading slash.
+    $base = preg_replace('#/+#', '/', $base);
+
+    return $base . $suffix;
+}
+
+/**
+ * Absolute canonical/OAuth/schema URL for a site-relative path.
+ * Used for canonical tags, og:url and JSON-LD (crawlers need full URLs).
  */
 function site_url(string $path = ''): string
 {
-    return rtrim(SITE_URL, '/') . '/' . ltrim($path, '/');
+    return rtrim(SITE_URL, '/') . '/' . ltrim(url($path), '/');
+}
+
+/**
+ * Browser-facing URL for a file under /assets (CSS, JS, images, fonts).
+ *   asset_url('css/header.css')  ->  /assets/css/header.css
+ *   asset_url('images/logo.png') ->  /assets/images/logo.png
+ */
+function asset_url(string $path = ''): string
+{
+    return url('assets/' . ltrim($path, '/'));
 }

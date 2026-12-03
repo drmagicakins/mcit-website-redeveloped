@@ -130,7 +130,10 @@
   visibility: hidden;
   pointer-events: none;
   transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease), visibility 0s linear var(--dur-base);
-  z-index: 99;
+  /* Must sit ABOVE .site-header (z-index 100): the sticky header overlaps
+     the panel's top bar, where the close button lives. At 99 the header
+     swallowed clicks on the close button on every screen size. */
+  z-index: 200;
 }
 .nav-mobile.is-open {
   opacity: 1;

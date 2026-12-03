@@ -2,6 +2,27 @@
 $page_title = 'MCIT | Software That Moves Business Forward';
 $meta_description = 'Mart Code International Technologies Limited builds SaaS platforms, custom software and digital experiences for businesses, churches, creators and organisations.';
 $canonical_path = '/';
+
+// Rotating hero statements, each split into a plain lead clause and a
+// gradient-highlighted accent clause — the same two-tone treatment the hero
+// headline already used, so the animation inherits the existing colour style
+// instead of replacing it with flat white text.
+// The lead keeps its trailing space; it is concatenated with the accent.
+$hero_statements = [
+    ['lead' => 'We build the software that ',       'accent' => 'moves your business forward.'],
+    ['lead' => 'We turn complex business challenges into ', 'accent' => 'intelligent software.'],
+    ['lead' => 'We create powerful SaaS products that ', 'accent' => 'simplify how you work.'],
+    ['lead' => 'We help businesses ',                'accent' => 'innovate, automate and scale with technology.'],
+    ['lead' => 'From bold ideas to powerful digital solutions — ', 'accent' => 'we make it happen.'],
+];
+
+// Screen-reader copy: every statement, once, as plain text. The animated
+// element itself is aria-hidden so the repeated typing is never announced.
+$hero_statements_text = implode(' ', array_map(
+    static fn(array $s): string => $s['lead'] . $s['accent'],
+    $hero_statements
+));
+
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="saas-hero">
@@ -9,11 +30,24 @@ require __DIR__ . '/includes/header.php';
   <div class="container saas-hero__grid">
     <div class="saas-hero__copy" data-reveal>
       <div class="eyebrow"><span class="eyebrow__pulse"></span> SOFTWARE • SAAS • DIGITAL INNOVATION</div>
-      <h1>We build the software that <span class="gradient-text">moves you forward.</span></h1>
-      <p class="saas-hero__lead">From powerful business platforms to custom digital experiences, MCIT turns ambitious ideas into technology people love to use.</p>
+      <h1 class="hero-type" data-typewriter>
+        <span class="hero-type__frame">
+          <!--
+            Ghost copy: one hidden span per statement, stacked in the same grid
+            cell. It is invisible but participates in layout, so the headline
+            reserves the height of the longest statement and the rest of the
+            hero never jumps as text changes. JavaScript reads the statements
+            from these spans, so the list lives in one place only.
+          -->
+          <span class="hero-type__ghost" aria-hidden="true"><?php foreach ($hero_statements as $statement): ?><span><?= h($statement['lead']) ?><span class="gradient-text"><?= h($statement['accent']) ?></span></span><?php endforeach; ?></span>
+          <span class="hero-type__live" aria-hidden="true"><span class="hero-type__lead" data-tw-lead><?= h($hero_statements[0]['lead']) ?></span><span class="hero-type__accent gradient-text" data-tw-accent><?= h($hero_statements[0]['accent']) ?></span><span class="hero-type__cursor" data-tw-cursor></span></span>
+        </span>
+        <span class="visually-hidden"><?= h($hero_statements_text) ?></span>
+      </h1>
+      <p class="saas-hero__lead">At MCIT, we transform ideas into powerful digital solutions — from custom software and business automation to innovative SaaS platforms designed to help businesses work smarter, serve better and grow faster.</p>
       <div class="saas-hero__actions">
-        <a class="saas-btn saas-btn--primary" href="contact.php">Build with MCIT <span>↗</span></a>
-        <a class="saas-btn saas-btn--ghost" href="#platforms">Explore our platforms <span>↓</span></a>
+        <a class="saas-btn saas-btn--primary" href="<?= h(url('/solutions.php')) ?>">Explore Our Solutions <span>↗</span></a>
+        <a class="saas-btn saas-btn--ghost" href="<?= h(url('/contact.php')) ?>">Let's Build Something <span>↗</span></a>
       </div>
       <div class="hero-proof"><div class="proof-avatars"><span>M</span><span>C</span><span>I</span></div><p><strong>Built with purpose.</strong><br>Designed for real-world impact.</p></div>
     </div>
@@ -50,45 +84,46 @@ require __DIR__ . '/includes/header.php';
       <article class="platform-card platform-card--stock" data-reveal>
         <div class="platform-card__top"><span class="product-symbol">▦</span><span class="status status--soon">COMING SOON</span></div>
         <div class="platform-art art--stock"><div class="stock-stack"><div class="stock-box box-a">▦</div><div class="stock-box box-b">▤</div><div class="stock-box box-c">▥</div></div><div class="stock-scan"></div><span class="art-caption">INVENTORY / POS / INSIGHTS</span></div>
-        <div class="platform-card__body"><div class="product-label">INVENTORY &amp; RETAIL</div><h3>StockPulse</h3><p>A smart supermarket SaaS inventory and POS platform for tracking products, sales and stock across one or multiple branches.</p><a href="contact.php?product=StockPulse" class="platform-link">Get product updates <span>↗</span></a></div>
+        <div class="platform-card__body"><div class="product-label">INVENTORY &amp; RETAIL</div><h3>StockPulse</h3><p>A smart supermarket SaaS inventory and POS platform for tracking products, sales and stock across one or multiple branches.</p><a href="<?= h(url('/contact.php?product=StockPulse')) ?>" class="platform-link">Get product updates <span>↗</span></a></div>
       </article>
       <article class="platform-card platform-card--grow" data-reveal>
         <div class="platform-card__top"><span class="product-symbol">↗</span><span class="status status--soon">COMING SOON</span></div>
         <div class="platform-art art--grow"><div class="growth-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="growth-ring"><span>GROW<br><b>FASTER</b></span></div><span class="growth-spark">✦</span></div>
-        <div class="platform-card__body"><div class="product-label">SOCIAL MEDIA GROWTH</div><h3>Growza</h3><p>A social media marketing platform helping creators, musicians, businesses and brands grow their digital presence with smart tools and targeted campaigns.</p><a href="contact.php?product=Growza" class="platform-link">Join the early access list <span>↗</span></a></div>
+        <div class="platform-card__body"><div class="product-label">SOCIAL MEDIA GROWTH</div><h3>Growza</h3><p>A social media marketing platform helping creators, musicians, businesses and brands grow their digital presence with smart tools and targeted campaigns.</p><a href="<?= h(url('/contact.php?product=Growza')) ?>" class="platform-link">Join the early access list <span>↗</span></a></div>
       </article>
       <article class="platform-card platform-card--toon" data-reveal>
         <div class="platform-card__top"><span class="product-symbol">✧</span><span class="status status--soon">COMING SOON</span></div>
         <div class="platform-art art--toon"><div class="toon-frame"><div class="toon-sun"></div><div class="toon-hill hill-a"></div><div class="toon-hill hill-b"></div><span>YOUR STORY, ANIMATED.</span></div><div class="toon-spark spark-a">✦</div><div class="toon-spark spark-b">✧</div></div>
-        <div class="platform-card__body"><div class="product-label">AI CREATIVE STUDIO</div><h3>Marttoon</h3><p>An easy-to-use AI animation and storytelling studio for businesses, educators, creators and marketers to bring ideas to life.</p><a href="contact.php?product=Marttoon" class="platform-link">Be first to know <span>↗</span></a></div>
+        <div class="platform-card__body"><div class="product-label">AI CREATIVE STUDIO</div><h3>Marttoon</h3><p>An easy-to-use AI animation and storytelling studio for businesses, educators, creators and marketers to bring ideas to life.</p><a href="<?= h(url('/contact.php?product=Marttoon')) ?>" class="platform-link">Be first to know <span>↗</span></a></div>
       </article>
     </div>
   </div>
 </section>
 
 <section class="statement-section">
- <div class="container statement-inner" data-reveal><span class="section-kicker">MORE THAN SOFTWARE</span><h2>Technology should remove friction—not create more of it.</h2><p>That belief shapes every product we build and every partnership we take on.</p><a href="about.php" class="saas-btn saas-btn--light">Discover MCIT <span>↗</span></a><div class="statement-decoration">MCIT<span>.</span></div></div>
+ <div class="container statement-inner" data-reveal><span class="section-kicker">MORE THAN SOFTWARE</span><h2>Technology should remove friction—not create more of it.</h2><p>That belief shapes every product we build and every partnership we take on.</p><a href="<?= h(url('/about.php')) ?>" class="saas-btn saas-btn--light">Discover MCIT <span>↗</span></a><div class="statement-decoration">MCIT<span>.</span></div></div>
 </section>
 
 <section class="capabilities-section">
  <div class="container">
   <div class="section-intro" data-reveal><div><span class="section-kicker">WHAT WE DO</span><h2>From first idea to<br><span class="muted-gradient">future-ready product.</span></h2></div><p>Alongside our SaaS products, we partner with organisations to design, develop and support the digital systems they need to operate and grow.</p></div>
   <div class="capability-grid">
-   <a href="services/software-development.php" class="capability" data-reveal><span>01</span><div><h3>Custom Software</h3><p>Purpose-built business systems designed around your workflows.</p></div><b>↗</b></a>
-   <a href="services/web-application-development.php" class="capability" data-reveal><span>02</span><div><h3>Web Applications</h3><p>Secure, scalable web experiences for customers and teams.</p></div><b>↗</b></a>
-   <a href="services/website-development.php" class="capability" data-reveal><span>03</span><div><h3>Web Design &amp; Development</h3><p>High-performing websites that communicate your value.</p></div><b>↗</b></a>
-   <a href="services/mobile-application-development.php" class="capability" data-reveal><span>04</span><div><h3>Mobile Applications</h3><p>Useful mobile experiences that connect people to services.</p></div><b>↗</b></a>
-   <a href="services/web-hosting.php" class="capability" data-reveal><span>05</span><div><h3>Cloud, Hosting &amp; Domains</h3><p>Dependable digital infrastructure for your online presence.</p></div><b>↗</b></a>
-   <a href="services/digital-marketing.php" class="capability" data-reveal><span>06</span><div><h3>Digital Growth</h3><p>Creative and strategic digital campaigns for stronger reach.</p></div><b>↗</b></a>
+   <a href="<?= h(url('/services/software-development.php')) ?>" class="capability" data-reveal><span>01</span><div><h3>Custom Software</h3><p>Purpose-built business systems designed around your workflows.</p></div><b>↗</b></a>
+   <a href="<?= h(url('/services/web-application-development.php')) ?>" class="capability" data-reveal><span>02</span><div><h3>Web Applications</h3><p>Secure, scalable web experiences for customers and teams.</p></div><b>↗</b></a>
+   <a href="<?= h(url('/services/website-development.php')) ?>" class="capability" data-reveal><span>03</span><div><h3>Web Design &amp; Development</h3><p>High-performing websites that communicate your value.</p></div><b>↗</b></a>
+   <a href="<?= h(url('/services/mobile-application-development.php')) ?>" class="capability" data-reveal><span>04</span><div><h3>Mobile Applications</h3><p>Useful mobile experiences that connect people to services.</p></div><b>↗</b></a>
+   <a href="<?= h(url('/services/web-hosting.php')) ?>" class="capability" data-reveal><span>05</span><div><h3>Cloud, Hosting &amp; Domains</h3><p>Dependable digital infrastructure for your online presence.</p></div><b>↗</b></a>
+   <a href="<?= h(url('/services/digital-marketing.php')) ?>" class="capability" data-reveal><span>06</span><div><h3>Digital Growth</h3><p>Creative and strategic digital campaigns for stronger reach.</p></div><b>↗</b></a>
   </div>
  </div>
 </section>
 
 <section class="process-section">
- <div class="container process-layout"><div data-reveal><span class="section-kicker">HOW WE BUILD</span><h2>Clear thinking.<br><span class="muted-gradient">Exceptional execution.</span></h2><p class="process-lede">Great technology starts with understanding the people and problems behind it. Our process keeps the outcome in focus at every stage.</p><a href="contact.php" class="platform-link">Start a conversation <span>↗</span></a></div>
+ <div class="container process-layout"><div data-reveal><span class="section-kicker">HOW WE BUILD</span><h2>Clear thinking.<br><span class="muted-gradient">Exceptional execution.</span></h2><p class="process-lede">Great technology starts with understanding the people and problems behind it. Our process keeps the outcome in focus at every stage.</p><a href="<?= h(url('/contact.php')) ?>" class="platform-link">Start a conversation <span>↗</span></a></div>
  <div class="process-steps"><div class="process-step" data-reveal><span>01</span><div><h3>Understand</h3><p>We listen, research and define the real problem to solve.</p></div></div><div class="process-step" data-reveal><span>02</span><div><h3>Shape</h3><p>We map the experience, scope and technical direction.</p></div></div><div class="process-step" data-reveal><span>03</span><div><h3>Build</h3><p>We design, engineer and test with quality at the centre.</p></div></div><div class="process-step" data-reveal><span>04</span><div><h3>Launch &amp; evolve</h3><p>We deploy, support and improve as your needs grow.</p></div></div></div></div>
 </section>
 
-<section class="closing-cta"><div class="container closing-cta__inner" data-reveal><div><span class="section-kicker">LET’S MAKE IT HAPPEN</span><h2>Your next big idea<br>deserves great technology.</h2><p>Tell us what you are working on. We would love to help you move it forward.</p></div><a href="contact.php" class="saas-btn saas-btn--primary">Talk to our team <span>↗</span></a></div></section>
-<script src="assets/js/saas-refresh.js" defer></script>
+<section class="closing-cta"><div class="container closing-cta__inner" data-reveal><div><span class="section-kicker">LET’S MAKE IT HAPPEN</span><h2>Your next big idea<br>deserves great technology.</h2><p>Tell us what you are working on. We would love to help you move it forward.</p></div><a href="<?= h(url('/contact.php')) ?>" class="saas-btn saas-btn--primary">Talk to our team <span>↗</span></a></div></section>
+<script src="<?= h(asset_url('js/saas-refresh.js')) ?>" defer></script>
+<script src="<?= h(asset_url('js/hero-typewriter.js')) ?>" defer></script>
 <?php require __DIR__ . '/includes/footer.php'; ?>
