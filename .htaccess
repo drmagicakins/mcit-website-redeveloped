@@ -1,0 +1,50 @@
+# ----------------------------------------------------------------------
+# Mart Code I.T Limited — Apache configuration
+# ----------------------------------------------------------------------
+# Upload this file to the web root alongside the site. Some FTP clients hide
+# dotfiles by default, so confirm it transferred.
+
+# ---- Custom error pages ----
+# Missing URLs must return a real 404 status, not a 200 that search engines
+# would index. 404.php sets the status itself; ErrorDocument just routes here.
+ErrorDocument 404 /404.php
+
+# ---- Default document ----
+DirectoryIndex index.php index.html
+
+# ---- Protect non-public folders ----
+# includes/ holds PHP libraries, api handlers rely on POST + CSRF, and
+# storage/ holds runtime logs. None of these should be browsable directly.
+RedirectMatch 404 ^/includes/
+RedirectMatch 404 ^/storage/
+
+# ---- Security headers ----
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ---- Compression ----
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript
+  AddOutputFilterByType DEFLATE application/javascript application/json
+  AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# ---- Caching for static assets ----
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css                 "access plus 1 month"
+  ExpiresByType application/javascript   "access plus 1 month"
+  ExpiresByType image/svg+xml            "access plus 1 month"
+  ExpiresByType image/png                "access plus 1 month"
+  ExpiresByType image/jpeg               "access plus 1 month"
+  ExpiresByType image/webp               "access plus 1 month"
+  ExpiresByType font/woff2               "access plus 1 year"
+</IfModule>
+
+# ---- Block access to dotfiles (except well-known) ----
+<FilesMatch "^\.(?!well-known)">
+  Require all denied
+</FilesMatch>
