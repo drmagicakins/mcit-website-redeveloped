@@ -12,11 +12,18 @@ ErrorDocument 404 /404.php
 # ---- Default document ----
 DirectoryIndex index.php index.html
 
-# ---- Protect non-public folders ----
-# includes/ holds PHP libraries, api handlers rely on POST + CSRF, and
-# storage/ holds runtime logs. None of these should be browsable directly.
-RedirectMatch 404 ^/includes/
-RedirectMatch 404 ^/storage/
+# ---- Protect non-public paths ----
+# These folders hold PHP includes, local QA scripts and runtime logs. They
+# must never be served directly.
+<IfModule mod_alias.c>
+  RedirectMatch 404 ^/includes/
+  RedirectMatch 404 ^/storage/
+</IfModule>
+<IfModule mod_authz_core.c>
+  <FilesMatch "^(config|functions|csrf|mailer|header|footer|header-shell|service-header|service-page-template|solution-page-template|blog-post-template|hosting-plans)\.php$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
 
 # ---- Security headers ----
 <IfModule mod_headers.c>
@@ -43,6 +50,13 @@ RedirectMatch 404 ^/storage/
   ExpiresByType image/webp               "access plus 1 month"
   ExpiresByType font/woff2               "access plus 1 year"
 </IfModule>
+
+# ---- Mail credentials (set on the server, never in git) ----
+# Overrides the placeholders in includes/config.php. Edit this block
+# directly on the production server (or in a hosting panel) with the real
+# Gmail App password; it must NOT be committed with a real value.
+SetEnv SMTP_USERNAME "martcodeit@gmail.com"
+SetEnv SMTP_PASSWORD ""
 
 # ---- Block access to dotfiles (except well-known) ----
 <FilesMatch "^\.(?!well-known)">
