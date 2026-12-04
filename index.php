@@ -78,22 +78,22 @@ require __DIR__ . '/includes/header.php';
     <div class="platform-grid">
       <article class="platform-card platform-card--church" data-reveal>
         <div class="platform-card__top"><span class="product-symbol">✦</span><span class="status status--live"><i></i> LIVE PLATFORM</span></div>
-        <div class="platform-art art--church"><div class="art-window"><div class="art-window__bar"><i></i><i></i><i></i><span>churchflow</span></div><div class="art-window__body"><div class="art-sidebar"></div><div class="art-content"><b>Welcome back</b><div class="art-stats"><i></i><i></i><i></i></div><div class="art-chart"></div></div></div></div><span class="art-orb"></span></div>
+        <div class="platform-art art--church"><a href="https://www.churchflow.com.ng" target="_blank" rel="noopener" class="platform-shot platform-shot--scroll" aria-label="Preview of the ChurchFlow church management platform"><img src="<?= h(asset_url('images/products/churchflow-platform.png')) ?>" alt="ChurchFlow homepage showing member records, finance, attendance and subvention dashboards" width="873" height="1801" loading="lazy" decoding="async"></a></div>
         <div class="platform-card__body"><div class="product-label">CHURCH MANAGEMENT</div><h3>ChurchFlow</h3><p>A multi-tenant church management system that helps churches organise administration, activities, members and subventions in one connected workspace.</p><a href="https://www.churchflow.com.ng" target="_blank" rel="noopener" class="platform-link">Explore ChurchFlow <span>↗</span></a></div>
       </article>
       <article class="platform-card platform-card--stock" data-reveal>
         <div class="platform-card__top"><span class="product-symbol">▦</span><span class="status status--soon">COMING SOON</span></div>
-        <div class="platform-art art--stock"><div class="stock-stack"><div class="stock-box box-a">▦</div><div class="stock-box box-b">▤</div><div class="stock-box box-c">▥</div></div><div class="stock-scan"></div><span class="art-caption">INVENTORY / POS / INSIGHTS</span></div>
+        <div class="platform-art art--stock"><a href="<?= h(url('/contact.php?product=StockPulse')) ?>" class="platform-shot" aria-label="Preview of the StockPulse retail dashboard"><img src="<?= h(asset_url('images/products/stockpulse-dashboard.png')) ?>" alt="StockPulse dashboard with total sales, stock alerts, sales overview and recent transactions" width="1672" height="941" loading="lazy" decoding="async"></a></div>
         <div class="platform-card__body"><div class="product-label">INVENTORY &amp; RETAIL</div><h3>StockPulse</h3><p>A smart supermarket SaaS inventory and POS platform for tracking products, sales and stock across one or multiple branches.</p><a href="<?= h(url('/contact.php?product=StockPulse')) ?>" class="platform-link">Get product updates <span>↗</span></a></div>
       </article>
       <article class="platform-card platform-card--grow" data-reveal>
         <div class="platform-card__top"><span class="product-symbol">↗</span><span class="status status--soon">COMING SOON</span></div>
-        <div class="platform-art art--grow"><div class="growth-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="growth-ring"><span>GROW<br><b>FASTER</b></span></div><span class="growth-spark">✦</span></div>
+        <div class="platform-art art--grow"><a href="<?= h(url('/contact.php?product=Growza')) ?>" class="platform-shot" aria-label="Preview of the Growza social growth platform"><img src="<?= h(asset_url('images/products/growza-landing.png')) ?>" alt="Growza landing page showing social media campaign analytics, audience growth and platform performance" width="1672" height="941" loading="lazy" decoding="async"></a></div>
         <div class="platform-card__body"><div class="product-label">SOCIAL MEDIA GROWTH</div><h3>Growza</h3><p>A social media marketing platform helping creators, musicians, businesses and brands grow their digital presence with smart tools and targeted campaigns.</p><a href="<?= h(url('/contact.php?product=Growza')) ?>" class="platform-link">Join the early access list <span>↗</span></a></div>
       </article>
       <article class="platform-card platform-card--toon" data-reveal>
         <div class="platform-card__top"><span class="product-symbol">✧</span><span class="status status--soon">COMING SOON</span></div>
-        <div class="platform-art art--toon"><div class="toon-frame"><div class="toon-sun"></div><div class="toon-hill hill-a"></div><div class="toon-hill hill-b"></div><span>YOUR STORY, ANIMATED.</span></div><div class="toon-spark spark-a">✦</div><div class="toon-spark spark-b">✧</div></div>
+        <div class="platform-art art--toon"><a href="<?= h(url('/contact.php?product=Marttoon')) ?>" class="platform-shot platform-shot--crop" aria-label="Preview of the Marttoon AI animation studio"><img src="<?= h(asset_url('images/products/marttoon-brand-sheet.png')) ?>" alt="Marttoon brand overview showing its AI animation studio, social channels and platform features" width="1254" height="1254" loading="lazy" decoding="async"></a></div>
         <div class="platform-card__body"><div class="product-label">AI CREATIVE STUDIO</div><h3>Marttoon</h3><p>An easy-to-use AI animation and storytelling studio for businesses, educators, creators and marketers to bring ideas to life.</p><a href="<?= h(url('/contact.php?product=Marttoon')) ?>" class="platform-link">Be first to know <span>↗</span></a></div>
       </article>
     </div>
@@ -124,6 +124,6 @@ require __DIR__ . '/includes/header.php';
 </section>
 
 <section class="closing-cta"><div class="container closing-cta__inner" data-reveal><div><span class="section-kicker">LET’S MAKE IT HAPPEN</span><h2>Your next big idea<br>deserves great technology.</h2><p>Tell us what you are working on. We would love to help you move it forward.</p></div><a href="<?= h(url('/contact.php')) ?>" class="saas-btn saas-btn--primary">Talk to our team <span>↗</span></a></div></section>
-<script src="<?= h(asset_url('js/saas-refresh.js')) ?>" defer></script>
-<script src="<?= h(asset_url('js/hero-typewriter.js')) ?>" defer></script>
+<script src="<?= h(versioned_asset('js/saas-refresh.js')) ?>" defer></script>
+<script src="<?= h(versioned_asset('js/hero-typewriter.js')) ?>" defer></script>
 <?php require __DIR__ . '/includes/footer.php'; ?>

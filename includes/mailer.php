@@ -35,6 +35,7 @@ function build_mailer(): PHPMailer
         $mail->Password   = SMTP_PASSWORD;
         $mail->SMTPSecure = SMTP_ENCRYPTION === 'ssl' ? PHPMailer::ENCRYPTION_SMTPS : PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port       = (int) SMTP_PORT;
+        $mail->Timeout    = 20;
     } else {
         // No SMTP configured yet — falls back to PHP's mail() only
         // for local/dev testing. Configure SMTP_* env vars before
@@ -49,6 +50,47 @@ function build_mailer(): PHPMailer
 }
 
 /**
+ * Switch an existing mailer to the alternative Gmail transport
+ * (465/SSL <-> 587/STARTTLS). Used when the configured port cannot
+ * be reached so a blocked port never silently kills form emails.
+ */
+function switch_mailer_transport(PHPMailer $mail): bool
+{
+    if (SMTP_HOST === '') {
+        return false;
+    }
+    if ((int) SMTP_PORT === 465) {
+        $mail->Port       = 587;
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+    } elseif ((int) SMTP_PORT === 587) {
+        $mail->Port       = 465;
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_SMTPS;
+    } else {
+        return false;
+    }
+    $mail->smtp->close();
+    return true;
+}
+
+/**
+ * Send an already-composed PHPMailer message, retrying once over the
+ * alternative Gmail port if the first connection attempt fails.
+ */
+function mailer_send_with_fallback(PHPMailer $mail): bool
+{
+    try {
+        return $mail->send();
+    } catch (PHPMailerException $e) {
+        error_log('MCIT mailer — primary transport failed: ' . $e->getMessage());
+        if (!switch_mailer_transport($mail)) {
+            throw $e;
+        }
+        error_log('MCIT mailer — retrying on port ' . $mail->Port);
+        return $mail->send();
+    }
+}
+
+/**
  * Send the internal notification email containing the enquiry
  * details to the company inboxes.
  *
@@ -59,8 +101,14 @@ function send_enquiry_notification(array $data): bool
 {
     try {
         $mail = build_mailer();
-        $mail->addAddress(CONTACT_EMAIL_PRIMARY);
-        if (CONTACT_EMAIL_SECONDARY !== '' && CONTACT_EMAIL_SECONDARY !== CONTACT_EMAIL_PRIMARY) {
+        // The SMTP account (martcodeit@gmail.com) is the authoritative
+        // inbox — send it directly first so delivery is never bounced
+        // through an unconfigured mailbox.
+        $mail->addAddress(SMTP_USERNAME !== '' ? SMTP_USERNAME : CONTACT_EMAIL_PRIMARY);
+        if (CONTACT_EMAIL_PRIMARY !== '' && CONTACT_EMAIL_PRIMARY !== SMTP_USERNAME) {
+            $mail->addAddress(CONTACT_EMAIL_PRIMARY);
+        }
+        if (CONTACT_EMAIL_SECONDARY !== '' && CONTACT_EMAIL_SECONDARY !== CONTACT_EMAIL_PRIMARY && CONTACT_EMAIL_SECONDARY !== SMTP_USERNAME) {
             $mail->addAddress(CONTACT_EMAIL_SECONDARY);
         }
         $mail->addReplyTo($data['email'], $data['name']);
@@ -95,7 +143,7 @@ function send_enquiry_notification(array $data): bool
             implode("\n", array_map(fn($k, $v) => "$k: $v", array_keys($rows), $rows)) .
             "\n\nMessage:\n" . $data['message'];
 
-        return $mail->send();
+        return mailer_send_with_fallback($mail);
     } catch (PHPMailerException $e) {
         error_log('MCIT contact form — notification email failed: ' . $e->getMessage());
         return false;
@@ -120,7 +168,7 @@ function send_enquiry_confirmation(array $data): bool
             . '</div>';
         $mail->AltBody = "Hi {$data['name']},\n\nThank you for contacting " . SITE_NAME . ". We have received your project request and will respond as soon as possible.\n\n— " . SITE_NAME;
 
-        return $mail->send();
+        return mailer_send_with_fallback($mail);
     } catch (PHPMailerException $e) {
         error_log('MCIT contact form — confirmation email failed: ' . $e->getMessage());
         return false;

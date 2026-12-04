@@ -123,3 +123,31 @@ function asset_url(string $path = ''): string
 {
     return url('assets/' . ltrim($path, '/'));
 }
+
+/**
+ * Cache-busting asset URL.
+ *   versioned_asset('css/saas-refresh.css')
+ *     -> /assets/css/saas-refresh.css?ver=1733798400
+ *
+ * Appends the file's modification time, so any edited CSS or JS gets a new
+ * URL automatically and browsers (and intermediate caches) fetch the new
+ * copy instead of a stale one. No manual version numbers to remember, and
+ * no redeploy step beyond uploading the file itself. If the file cannot be
+ * found the plain URL is returned, so a missing path fails loudly instead of
+ * silently producing a different URL.
+ *
+ * Only use this for static files whose contents change on deploy — not for
+ * images that are replaced under the same name for content reasons.
+ */
+function versioned_asset(string $path = ''): string
+{
+    $relative = ltrim('assets/' . ltrim($path, '/'), '/');
+    $file     = dirname(__DIR__) . '/' . $relative;
+    $base     = asset_url($path);
+
+    if (!is_file($file)) {
+        return $base;
+    }
+
+    return $base . (strpos($base, '?') === false ? '?' : '&') . 'ver=' . filemtime($file);
+}

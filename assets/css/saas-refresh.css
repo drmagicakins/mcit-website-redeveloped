@@ -41,12 +41,19 @@ body{background:#fff;color:var(--mcit-ink);font-family:'IBM Plex Sans',system-ui
 /* ---- Hero headline: rotating typewriter ---- */
 /* The animated headline reserves room for the tallest statement, so it runs
    slightly tighter than the single-line original. Scoped to this element
-   only; every other h1 on the site keeps the shared scale. */
+   only; every other h1 on the site keeps the shared scale.
+
+   letter-spacing MUST be set here. The shared `.saas-hero h1` rule applies
+   -.065em, which at these sizes is -3.8px per character — tight enough that
+   all five statements collapse to only four lines and the ghost stack stops
+   reserving enough height. This selector has equal specificity to that rule
+   but comes later in the cascade, so it wins. */
 .saas-hero .hero-type{
   font-size:clamp(2.45rem,4.05vw,4.35rem);
   line-height:1.07;
+  letter-spacing:-.025em;
   margin:22px 0 18px;
-  max-width:26ch;
+  max-width:100%;
 }
 /* The positioning context lives on the frame, NOT the h1: the h1 also holds
    the visually-hidden screen-reader copy, which is position:absolute — as a
@@ -56,26 +63,29 @@ body{background:#fff;color:var(--mcit-ink);font-family:'IBM Plex Sans',system-ui
 .saas-hero .hero-type__frame{position:relative;display:inline-grid;vertical-align:top;width:100%;grid-template-areas:"stack"}
 /* Both children occupy the same single cell. The GHOST alone participates in
    the grid's row sizing, so the reserved height comes from the tallest
-   statement. The live line is placed in that cell but sized independently
-   (position + inset:0 + height:auto) — if it took part in the row sizing,
-   grid would keep its box at the height of whichever text it was last laid
-   out with, and the gradient clip would be measured against a stale box. */
+   statement. The live line is absolutely positioned in that same cell but
+   sized by its OWN content (top:0, width pinned, no bottom) — pinning both
+   top and bottom would force it to the ghost's height and let long
+   statements overflow the reserved area instead of wrapping inside it. */
 .saas-hero .hero-type__ghost{grid-area:stack;display:grid;visibility:hidden;pointer-events:none;user-select:none}
 /* Stack the statements in ONE cell so the ghost reserves the height of the
    tallest statement, not the sum of all five. */
 .saas-hero .hero-type__ghost>span{grid-area:1/1;display:block}
-.saas-hero .hero-type__live{grid-area:stack;position:absolute;inset:0 0 auto 0;display:block;height:auto}
+.saas-hero .hero-type__live{grid-area:stack;position:absolute;top:0;left:0;right:0;display:block;height:auto}
 .saas-hero .hero-type__lead{margin:0}
 /* The accent keeps the existing .gradient-text clip untouched. It stays an
    inline box so it flows on from the lead clause exactly as before, and
    box-decoration-break defaults to "slice", so the gradient runs
-   continuously across wrapped lines instead of restarting per line. */
-.saas-hero .hero-type__accent{display:inline;padding-bottom:.06em}
-.saas-hero .hero-type__cursor{display:inline-block;width:.075em;height:.92em;margin-left:-.02em;vertical-align:-.06em;border-radius:2px;background:linear-gradient(180deg,#8ce6f0,#c1a4ff);box-shadow:0 0 10px #8ce6f055;animation:hero-cursor 1.05s steps(1,end) infinite}
-/* Keep the cursor glued to the last character, sitting inside the final
-   word's line box. Without this, a headline that fills the line width
-   pushes the cursor onto a line of its own and the reserved height drifts. */
-.saas-hero .hero-type__accent{padding-right:.09em}
+   continuously across wrapped lines instead of restarting per line.
+
+   No padding here: any vertical padding on an inline box enlarges its box
+   beyond the line box and pushes the glyphs outside the container, which is
+   what made the live line overflow its own reserved height. */
+.saas-hero .hero-type__accent{display:inline}
+/* The cursor is a zero-width inline-block pinned to the end of the last
+   character. It uses vertical-align so it sits on the baseline inside the
+   line box and can never widen the text box or force an extra line. */
+.saas-hero .hero-type__cursor{display:inline-block;width:.075em;height:.86em;margin-left:.04em;vertical-align:-.06em;border-radius:2px;background:linear-gradient(180deg,#8ce6f0,#c1a4ff);box-shadow:0 0 10px #8ce6f055;animation:hero-cursor 1.05s steps(1,end) infinite}
 /* While characters are being added the cursor stays solid; it only blinks
    during the pause at the end of a statement. */
 .saas-hero .hero-type.is-typing .hero-type__cursor{animation-play-state:paused;opacity:1}
@@ -92,4 +102,179 @@ body{background:#fff;color:var(--mcit-ink);font-family:'IBM Plex Sans',system-ui
 }
 @media(max-width:400px){
   .saas-hero .hero-type{font-size:clamp(1.75rem,7.9vw,2.3rem)}
+}
+
+/* ------------------------------------------------------------------
+   Legal documents (Privacy Policy, Terms of Service, Cookie Policy)
+   Clean, readable article layout that sits inside the MCIT design system.
+   ------------------------------------------------------------------ */
+
+.legal-doc {
+  max-width: 760px;
+  margin-inline: auto;
+  color: var(--text, #1d2433);
+  line-height: 1.75;
+  font-size: 1.02rem;
+}
+
+.legal-doc h1 {
+  margin-bottom: .35em;
+  letter-spacing: -.01em;
+}
+
+.legal-doc .lede {
+  color: var(--text-muted, #55607a);
+  font-size: 1.02rem;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border, #e6e9f2);
+}
+
+.legal-doc h2 {
+  margin-top: 2.75rem;
+  margin-bottom: .85rem;
+  font-size: clamp(1.25rem, 1.1rem + .6vw, 1.55rem);
+  line-height: 1.3;
+  scroll-margin-top: 6.5rem;
+}
+
+.legal-doc h3 {
+  margin-top: 1.75rem;
+  margin-bottom: .6rem;
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+
+.legal-doc p,
+.legal-doc li {
+  overflow-wrap: anywhere;
+}
+
+.legal-doc p {
+  margin-bottom: 1.05rem;
+}
+
+.legal-doc ul,
+.legal-doc ol {
+  margin: 0 0 1.25rem;
+  padding-left: 1.35rem;
+}
+
+.legal-doc li {
+  margin-bottom: .5rem;
+}
+
+.legal-doc li > ul,
+.legal-doc li > ol {
+  margin-top: .5rem;
+  margin-bottom: .5rem;
+}
+
+.legal-doc a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+
+.legal-doc strong {
+  color: var(--text-strong, inherit);
+}
+
+.legal-doc hr {
+  margin: 2.5rem 0;
+  border: 0;
+  border-top: 1px solid var(--border, #e6e9f2);
+}
+
+/* Table of contents ------------------------------------------------ */
+
+.legal-doc__toc {
+  margin: 0 0 2.5rem;
+  padding: 1.35rem 1.5rem;
+  border: 1px solid var(--border, #e6e9f2);
+  border-radius: 16px;
+  background: var(--surface-alt, #f7f8fc);
+}
+
+.legal-doc__toc h2 {
+  margin-top: 0;
+  margin-bottom: .75rem;
+  font-size: 1rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--text-muted, #55607a);
+}
+
+.legal-doc__toc ol {
+  margin: 0;
+  padding-left: 1.25rem;
+  columns: 2;
+  column-gap: 2rem;
+  font-size: .95rem;
+}
+
+.legal-doc__toc li {
+  margin-bottom: .4rem;
+  break-inside: avoid;
+}
+
+.legal-doc__toc a {
+  text-decoration: none;
+}
+
+.legal-doc__toc a:hover,
+.legal-doc__toc a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Callouts, CTA and footnote --------------------------------------- */
+
+.legal-doc__note {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--accent, #4f6bed);
+  border-radius: 0 12px 12px 0;
+  background: var(--surface-alt, #f7f8fc);
+  font-size: .98rem;
+}
+
+.legal-doc__note p:last-child {
+  margin-bottom: 0;
+}
+
+.legal-doc__cta {
+  margin: 3rem 0 1.5rem;
+  padding: 1.75rem;
+  border: 1px solid var(--border, #e6e9f2);
+  border-radius: 18px;
+  background: var(--surface-alt, #f7f8fc);
+  text-align: center;
+}
+
+.legal-doc__cta p {
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.legal-doc__footnote {
+  font-size: .92rem;
+  color: var(--text-muted, #55607a);
+}
+
+@media (max-width: 640px) {
+  .legal-doc {
+    font-size: .99rem;
+  }
+
+  .legal-doc__toc ol {
+    columns: 1;
+  }
+
+  .legal-doc__toc,
+  .legal-doc__cta {
+    padding: 1.15rem 1.2rem;
+  }
+
+  .legal-doc__cta .btn {
+    width: 100%;
+  }
 }

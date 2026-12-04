@@ -11,3 +11,5 @@
 
 # Vendor directory if Composer is ever used instead of the vendored PHPMailer.
 /vendor/
+# Local dependencies (not deployed).
+/node_modules/

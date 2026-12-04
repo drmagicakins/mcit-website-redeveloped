@@ -69,11 +69,34 @@ function mcit_detect_base_path(): string
 // ---------------------------------------------------------------
 // Primary inbox for project enquiries submitted through the site.
 define('CONTACT_EMAIL_PRIMARY', getenv('CONTACT_EMAIL_PRIMARY') ?: 'info@mcitng.com');
-// Secondary inbox — CC'd on enquiry notifications.
+// Secondary inbox — also receives enquiry notifications (see mailer.php).
 define('CONTACT_EMAIL_SECONDARY', getenv('CONTACT_EMAIL_SECONDARY') ?: 'martcodeit@gmail.com');
-// "From" address used when sending mail via SMTP (should match a
-// verified sending domain once SMTP/SPF/DKIM are configured).
-define('MAIL_FROM_ADDRESS', getenv('MAIL_FROM_ADDRESS') ?: CONTACT_EMAIL_PRIMARY);
+
+// ---------------------------------------------------------------
+// SMTP (Gmail)
+// ---------------------------------------------------------------
+// smtp.gmail.com on 465 (implicit SSL) or 587 (STARTTLS). 465 is the
+// default here because some hosts/networks silently drop the STARTTLS
+// upgrade on 587; mailer.php automatically retries on the other port
+// if the first attempt cannot connect.
+// SMTP_PASSWORD must be a Google "App password" (16 characters, no
+// spaces) — normal account passwords are rejected when 2-Step
+// Verification is enabled, which it must be for App passwords to exist.
+// It is read from the environment ONLY: never hard-code it in this file,
+// because the repository is committed to git and the site is public.
+// Set it on the server, e.g. in .htaccess:
+//   SetEnv SMTP_PASSWORD "xxxx xxxx xxxx xxxx"
+// (Google's display spacing is stripped below.)
+define('SMTP_HOST', getenv('SMTP_HOST') ?: 'smtp.gmail.com');
+define('SMTP_PORT', getenv('SMTP_PORT') ?: 465);
+define('SMTP_USERNAME', getenv('SMTP_USERNAME') ?: 'martcodeit@gmail.com');
+define('SMTP_PASSWORD', str_replace(' ', '', getenv('SMTP_PASSWORD') ?: ''));
+define('SMTP_ENCRYPTION', getenv('SMTP_ENCRYPTION') ?: 'ssl');
+
+// "From" address used when sending mail via SMTP. It must be the same
+// address the SMTP account authenticates as, otherwise Gmail rewrites
+// (or rejects) the header and DMARC/SPF checks fail.
+define('MAIL_FROM_ADDRESS', getenv('MAIL_FROM_ADDRESS') ?: (SMTP_USERNAME !== '' ? SMTP_USERNAME : CONTACT_EMAIL_PRIMARY));
 define('MAIL_FROM_NAME', SITE_NAME);
 
 // WhatsApp number in international format, digits only, no leading
@@ -81,15 +104,6 @@ define('MAIL_FROM_NAME', SITE_NAME);
 // Source number as given: 09043212319 -> Nigeria country code 234.
 define('WHATSAPP_NUMBER', getenv('WHATSAPP_NUMBER') ?: '2349043212319');
 define('WHATSAPP_DISPLAY_NUMBER', '0904 321 2319');
-
-// ---------------------------------------------------------------
-// SMTP (fill in via environment variables before going live)
-// ---------------------------------------------------------------
-define('SMTP_HOST', getenv('SMTP_HOST') ?: '');
-define('SMTP_PORT', getenv('SMTP_PORT') ?: 587);
-define('SMTP_USERNAME', getenv('SMTP_USERNAME') ?: '');
-define('SMTP_PASSWORD', getenv('SMTP_PASSWORD') ?: '');
-define('SMTP_ENCRYPTION', getenv('SMTP_ENCRYPTION') ?: 'tls');
 
 // ---------------------------------------------------------------
 // Database (only if/when dynamic features — blog, portfolio admin —

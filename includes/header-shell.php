@@ -105,18 +105,18 @@ $primary_nav = [
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="<?= h(asset_url('css/variables.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/base.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/typography.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/header.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/hero.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/sections.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/service-page.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/hosting-plan.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/contact.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/footer.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/responsive.css')) ?>">
-<link rel="stylesheet" href="<?= h(asset_url('css/saas-refresh.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/variables.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/base.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/typography.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/header.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/hero.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/sections.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/service-page.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/hosting-plan.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/contact.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/footer.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/responsive.css')) ?>">
+<link rel="stylesheet" href="<?= h(versioned_asset('css/saas-refresh.css')) ?>">
 
 <script type="application/ld+json">
 {
