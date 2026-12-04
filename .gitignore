@@ -9,6 +9,20 @@
 # Runtime data written by the contact and hosting enquiry endpoints.
 /storage/*.log
 
+# Client Area runtime data — local/dev databases, uploaded files and logs must
+# never be committed (they can contain customer data).
+/storage/*.sqlite
+/storage/*.sqlite-journal
+/storage/private/
+/storage/cache/
+/storage/logs/
+
+# Environment / secrets (config/.env holds DB and payment credentials).
+/config/.env
+
+# Local dependencies (not deployed).
+/node_modules/
+
 # Vendor directory if Composer is ever used instead of the vendored PHPMailer.
 /vendor/
 # Local dependencies (not deployed).
